@@ -1,7 +1,7 @@
-from pathlib import Path
 import sys
 import threading
 import time
+from pathlib import Path
 from urllib.request import urlretrieve
 
 import cv2
@@ -338,7 +338,7 @@ class PostureWorker(QThread):
 
             self.camera_started.emit()
             self._process_frames(capture)
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001
             self.camera_error.emit(str(error))
         finally:
             if capture is not None:
@@ -473,7 +473,7 @@ class PostureWorker(QThread):
                             ) / len(calibration_face_width_values)
                     else:
                         draw_baseline(frame, baseline_shoulder_y)
-                        status, shoulder_drop, nose_ratio, shoulder_width_ratio, face_width_ratio, color = classify_posture(
+                        status, shoulder_drop, nose_ratio, shoulder_width_ratio, face_width_ratio, color = classify_posture(  # noqa: RUF059
                             current_shoulder_y,
                             baseline_shoulder_y,
                             current_nose_to_shoulder,

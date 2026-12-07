@@ -1,10 +1,9 @@
+import time
 from pathlib import Path
 from urllib.request import urlretrieve
-import time
 
 import cv2
 import mediapipe as mp
-
 
 MODEL_URL = (
     "https://storage.googleapis.com/mediapipe-models/pose_landmarker/"
